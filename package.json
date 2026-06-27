@@ -1,0 +1,27 @@
+{
+  "name": "multi-axis-graphrag-demo",
+  "version": "1.0.0",
+  "description": "A from-scratch, dependency-free multi-axis GraphRAG: vector + axis + graph-traversal retrieval with RRF fusion, MMR diversification, and graph-query inference.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nick Talbert (Strategnik)",
+  "scripts": {
+    "demo": "bun run src/cli.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "graphrag",
+    "rag",
+    "retrieval",
+    "knowledge-graph",
+    "rrf",
+    "mmr",
+    "embeddings"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "typescript": "^6.0.3"
+  }
+}
