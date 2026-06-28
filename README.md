@@ -1,5 +1,10 @@
 # multi-axis-graphrag-demo
 
+[![CI](https://github.com/Strategnik/graphrag-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/Strategnik/graphrag-demo/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Runtime: Bun](https://img.shields.io/badge/runtime-Bun-black.svg)](https://bun.sh)
+[![Zero runtime deps](https://img.shields.io/badge/runtime_deps-0-1de2c4.svg)](package.json)
+
 A from-scratch, dependency-free multi-axis GraphRAG: vector + axis + graph-traversal retrieval with RRF fusion, MMR diversification, and graph-query inference.
 
 It runs with **zero API keys, zero external services, and zero runtime dependencies**. Clone it, run one command, and watch multi-axis retrieval work end to end over a small synthetic knowledge graph.
@@ -59,6 +64,12 @@ bun run typecheck
 ```
 
 > **Node fallback:** the library code (`src/embedding.ts`, `src/graph.ts`, `src/retrieve.ts`, `src/inference.ts`, `src/data.ts`) is plain TypeScript with no Bun-specific APIs and runs under Node via any TS loader (e.g. `tsx`). Only `bun test` (uses `bun:test`) and the `bun run` script wiring assume Bun.
+
+## Developer proof
+
+- [Architecture notes](docs/architecture.md) explain the retrieval tradeoffs and what is demo-only.
+- [Committed trace](examples/retrieval-trace.txt) shows a full run with provenance.
+- CI runs the demo, tests, and typecheck on every push.
 
 ## Annotated sample output
 

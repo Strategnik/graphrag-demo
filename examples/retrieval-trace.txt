@@ -1,0 +1,53 @@
+$ bun run demo -- "how do we shorten enterprise sales cycles?"
+
+Multi-Axis GraphRAG - retrieval trace
+corpus: 22 artifacts, 26 edges
+query:  "how do we shorten enterprise sales cycles?"
+
+== 1. QUERY DECOMPOSITION (natural language -> axes) ==
+derived axes:  topic=[sales_cycle]
+
+== 2. VECTOR SEEDS (cosine similarity, top 5) ==
+  a16 cos=0.391 [objection] Sales directors complain that long enterprise cycles wreck quart...
+  a05 cos=0.166 [persona] Platform engineers evaluate Acme Telemetry on ingestion latency,...
+  a15 cos=0.131 [play] Nurture consideration-stage platform engineers with a hands-on i...
+  a04 cos=0.086 [persona] The VP of RevOps owns pipeline forecast accuracy and is measured...
+  a08 cos=0.071 [metric] Accounts that finish the guided sandbox convert at 3.1x the rate...
+
+== 3. AXIS BOOSTS (artifacts matching derived axes) ==
+  a01 <- topic=sales_cycle
+  a02 <- topic=sales_cycle
+  a03 <- topic=sales_cycle
+  a04 <- topic=sales_cycle
+  a08 <- topic=sales_cycle
+  a16 <- topic=sales_cycle
+  a17 <- topic=sales_cycle
+  a18 <- topic=sales_cycle
+  a21 <- topic=sales_cycle
+
+== 4. GRAPH EXPANSION (BFS from vector seeds, depth <= 2) ==
+  seeds: a16, a05, a15, a04, a08
+  a17 a16--SUPPORTS-->a17 @depth1 [play] Install mutual action plans with dated close ste...
+  a21 a16--RELATES_TO-->a21 @depth1 [claim] Procurement legal redlines on the master agreeme...
+  a18 a16--RELATES_TO-->a18 @depth1 [metric] Deals with a signed mutual action plan close 22 ...
+  a02 a16--RELATES_TO-->a02 @depth1 [claim] Enterprise deals at Acme Telemetry stall in secu...
+  a01 a08--SUPPORTS-->a01 @depth1 [play] Compress enterprise evaluations by shipping a 30...
+  a03 a02--SUPPORTS-->a03 @depth2 [play] Pre-clear security by publishing the SOC 2 repor...
+
+== 5. FUSED + RERANKED CONTEXT (RRF -> MMR) ==
+   1. a01 score=0.700 rrf=0.0472  [vector#8 axis#1 graph#2]
+      Compress enterprise evaluations by shipping a 30-minute guided proof-of-value sandbox so buyers see telemetry flowing before procurement gets involved.
+      provenance: vector_seed:cosine=0.044 | axis_match:topic=sales_cycle | graph_traversal:a08--SUPPORTS-->a01@depth1
+   2. a02 score=0.669 rrf=0.0467  [vector#7 axis#2 graph#4]
+      Enterprise deals at Acme Telemetry stall in security review; the evaluation runs 71 days on average when the CISO is looped in late.
+      provenance: vector_seed:cosine=0.053 | axis_match:topic=sales_cycle | graph_traversal:a16--RELATES_TO-->a02@depth1
+
+== 6. INFERENCE & DRIFT (self-enriching graph) ==
+  Derived edges (transitive SUPPORTS):
+    a08 SUPPORTS a02 (w=0.77, via a08->a01 + a01->a02)
+    a18 SUPPORTS a16 (w=0.85, via a18->a17 + a17->a16)
+  Classifications:
+    a08 -> high_leverage (supports 2 artifacts incl. derived)
+    a18 -> high_leverage (supports 2 artifacts incl. derived)
+  Drift signals:
+    a22 - zero edges - disconnected from the knowledge graph
